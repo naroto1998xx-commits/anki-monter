@@ -356,7 +356,7 @@ fun SettingsScreen(viewModel: MainViewModel, onOpenTriggers: () -> Unit) {
         item {
             SectionCard(title = "عن التطبيق") {
                 Text(
-                    "Anki Step by Step — يقرأ ملفات APKG فقط، ويعمل بالكامل داخل جهازك " +
+                    "anki monter — يقرأ ملفات APKG فقط، ويعمل بالكامل داخل جهازك " +
                         "بدون أي اتصال بالإنترنت أو إرسال بيانات.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant

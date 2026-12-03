@@ -8,12 +8,12 @@ package com.anki.stepbystep.ui.components
 object CardHtml {
 
     fun build(bodyHtml: String, deckCss: String, dark: Boolean, textScale: Int = 85): String {
-        val background = if (dark) "#0C1222" else "#FFFFFF"
-        val surface = if (dark) "#151F35" else "#FFFFFF"
-        val foreground = if (dark) "#F5F7FF" else "#14161F"
-        val muted = if (dark) "#B7C2DE" else "#505974"
-        val accent = if (dark) "#AAB3FF" else "#3448D0"
-        val border = if (dark) "#2A3A5E" else "#DDE0F0"
+        val background = if (dark) "#0F0F17" else "#FFFFFF"
+        val surface = if (dark) "#17171F" else "#FFFFFF"
+        val foreground = if (dark) "#F4F4FA" else "#14161F"
+        val muted = if (dark) "#A9A9BE" else "#505974"
+        val accent = if (dark) "#C4B5FD" else "#6D28D9"
+        val border = if (dark) "#2E2E3E" else "#E2DFEE"
         return """
             <!doctype html>
             <html dir="auto">

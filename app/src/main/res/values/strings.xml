@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Anki Step by Step</string>
-    <string name="accessibility_service_label">Anki Step by Step — مراقبة التطبيقات</string>
+    <string name="app_name">anki monter</string>
+    <string name="accessibility_service_label">anki monter — مراقبة التطبيقات</string>
     <string name="accessibility_service_description">تسمح للتطبيق بمعرفة أي تطبيق فتحته للتو (انستغرام، تيك توك…) حتى يعرض بطاقة أنكي فوقه في الوقت المحدد. لا يقرأ التطبيق محتوى الشاشة ولا يرسل أي بيانات خارج جهازك.</string>
 
     <string name="notif_channel_session">جلسات المراجعة</string>

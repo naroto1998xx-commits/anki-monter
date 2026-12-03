@@ -168,9 +168,10 @@ fun StudyPane(
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             shape = RoundedCornerShape(26.dp),
             colors = CardDefaults.cardColors(
-                containerColor = if (dark) Color(0xFF151F35) else MaterialTheme.colorScheme.surface
+                containerColor = if (dark) Color(0xFF17171F) else MaterialTheme.colorScheme.surface
             ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f))
         ) {
             Column(Modifier.fillMaxSize()) {
                 Row(
@@ -389,7 +390,7 @@ fun OverlayHeader(appLabel: String, remaining: Int, modifier: Modifier = Modifie
                     }
                     Spacer(Modifier.width(10.dp))
                     Column {
-                        Text("Anki Step by Step", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                        Text("anki monter", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
                         Text(
                             if (appLabel.isBlank()) "جلسة تركيز" else "أثناء استخدام $appLabel",
                             style = MaterialTheme.typography.bodyMedium,

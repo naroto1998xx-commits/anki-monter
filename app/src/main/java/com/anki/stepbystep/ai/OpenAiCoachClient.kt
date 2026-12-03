@@ -77,7 +77,7 @@ class OpenAiCoachClient {
     }
 
     private fun instructions(mode: Mode): String = """
-        أنت مدرب دراسة عربي داخل تطبيق Anki Step by Step.
+        أنت مدرب دراسة عربي داخل تطبيق anki monter.
         أجب بالعربية الواضحة وباختصار مفيد، ولا تخترع معلومات خارج البطاقة.
         لا تكشف الإجابة مباشرة قبل تقديم تفسير يساعد على الفهم.
         الطلب الحالي هو: ${mode.title}.

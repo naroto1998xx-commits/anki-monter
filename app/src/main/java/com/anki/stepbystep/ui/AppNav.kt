@@ -1,12 +1,16 @@
 package com.anki.stepbystep.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,6 +31,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -41,6 +46,7 @@ import com.anki.stepbystep.ui.screens.SettingsScreen
 import com.anki.stepbystep.ui.screens.StatsScreen
 import com.anki.stepbystep.ui.screens.StudyScreen
 import com.anki.stepbystep.ui.screens.TriggersScreen
+import com.anki.stepbystep.ui.theme.BrandGradient
 
 private data class Tab(val route: String, val label: String, val icon: ImageVector)
 
@@ -104,42 +110,61 @@ fun AppNav(viewModel: MainViewModel, startOnStudy: Boolean = false) {
 
 @Composable
 private fun ModernBottomBar(currentRoute: String?, onNavigate: (String) -> Unit) {
-    Surface(
-        color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 14.dp,
-        tonalElevation = 4.dp,
-        modifier = Modifier.navigationBarsPadding()
+    // Floating "pill" navigation: the selected tab grows into a gradient capsule
+    // with its label; the others show only their icon.
+    val colors = MaterialTheme.colorScheme
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 9.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically
+        Surface(
+            shape = RoundedCornerShape(32.dp),
+            color = colors.surface,
+            shadowElevation = 18.dp,
+            tonalElevation = 2.dp,
+            border = BorderStroke(1.dp, colors.outline.copy(alpha = 0.6f)),
+            modifier = Modifier.fillMaxWidth()
         ) {
-            TABS.forEach { tab ->
-                val selected = currentRoute == tab.route
-                val colors = MaterialTheme.colorScheme
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(if (selected) colors.primary.copy(alpha = 0.16f) else colors.surface)
-                        .clickable { onNavigate(tab.route) }
-                        .padding(vertical = 7.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(
-                            tab.icon,
-                            contentDescription = tab.label,
-                            modifier = Modifier.size(if (selected) 23.dp else 21.dp),
-                            tint = if (selected) colors.primary else colors.onSurfaceVariant
-                        )
-                        Text(
-                            text = tab.label,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (selected) colors.primary else colors.onSurfaceVariant,
-                            maxLines = 1
-                        )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TABS.forEach { tab ->
+                    val selected = currentRoute == tab.route
+                    val weight by animateFloatAsState(if (selected) 2.1f else 1f, label = "tabWeight")
+                    val tint by animateColorAsState(
+                        if (selected) Color.White else colors.onSurfaceVariant,
+                        label = "tabTint"
+                    )
+                    Box(
+                        modifier = Modifier
+                            .weight(weight)
+                            .height(50.dp)
+                            .clip(RoundedCornerShape(26.dp))
+                            .then(if (selected) Modifier.background(BrandGradient) else Modifier)
+                            .clickable { onNavigate(tab.route) },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                tab.icon,
+                                contentDescription = tab.label,
+                                modifier = Modifier.size(22.dp),
+                                tint = tint
+                            )
+                            AnimatedVisibility(visible = selected) {
+                                Text(
+                                    text = tab.label,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = tint,
+                                    maxLines = 1,
+                                    modifier = Modifier.padding(start = 6.dp)
+                                )
+                            }
+                        }
                     }
                 }
             }

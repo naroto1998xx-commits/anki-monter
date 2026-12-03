@@ -1,6 +1,7 @@
 package com.anki.stepbystep.ui.screens
 
 import android.content.Context
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -11,9 +12,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -50,6 +53,7 @@ import com.anki.stepbystep.ui.components.ActivityHeatmap
 import com.anki.stepbystep.ui.components.GoalRing
 import com.anki.stepbystep.ui.components.StatChip
 import com.anki.stepbystep.ui.theme.Amber
+import com.anki.stepbystep.ui.theme.BrandGradient
 import com.anki.stepbystep.ui.theme.Emerald
 import com.anki.stepbystep.ui.theme.IndigoSoft
 import com.anki.stepbystep.ui.theme.Rose
@@ -78,10 +82,14 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("مساء التركيز", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
-                    Text("جاهز لجلسة صغيرة؟", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text(
+                        "anki monter",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                    Text(greeting(), style = MaterialTheme.typography.headlineMedium)
                     Text(
                         text = deck?.name ?: "اختر ملفًا لتبدأ رحلتك",
                         style = MaterialTheme.typography.bodyMedium,
@@ -90,11 +98,12 @@ fun HomeScreen(
                     )
                 }
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
-                    modifier = Modifier.clickable { onOpenSettings() }
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier.clip(CircleShape).clickable { onOpenSettings() }
                 ) {
-                    Icon(Icons.Filled.Settings, contentDescription = "الإعدادات", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(12.dp).size(22.dp))
+                    Icon(Icons.Filled.Settings, contentDescription = "الإعدادات", tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(12.dp).size(22.dp))
                 }
             }
         }
@@ -102,32 +111,40 @@ fun HomeScreen(
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(30.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                elevation = CardDefaults.cardElevation(defaultElevation = 5.dp)
+                shape = RoundedCornerShape(32.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
             ) {
                 Box(
                     Modifier
                         .fillMaxWidth()
-                        .background(
-                            Brush.linearGradient(
-                                listOf(
-                                    MaterialTheme.colorScheme.primaryContainer,
-                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
-                                )
-                            )
-                        )
-                        .padding(20.dp)
+                        .background(BrandGradient)
                 ) {
-                    Column {
+                    // Soft light blobs give the hero card depth without images.
+                    Box(
+                        Modifier
+                            .align(Alignment.TopEnd)
+                            .offset(x = 40.dp, y = (-50).dp)
+                            .size(180.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.10f))
+                    )
+                    Box(
+                        Modifier
+                            .align(Alignment.BottomStart)
+                            .offset(x = (-30).dp, y = 40.dp)
+                            .size(120.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.07f))
+                    )
+                    Column(Modifier.padding(22.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
-                                Text("هدف اليوم", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                                Text("هدف اليوم", style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.8f))
                                 Text(
-                                    if (settings.selectedDeckId == Settings.NO_DECK) "ابدأ باستيراد ملف APKG" else "$reviewed من ${settings.dailyGoal} بطاقة",
-                                    style = MaterialTheme.typography.titleLarge,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                    if (settings.selectedDeckId == Settings.NO_DECK) "ابدأ باستيراد ملف APKG" else "$reviewed / ${settings.dailyGoal}",
+                                    style = if (settings.selectedDeckId == Settings.NO_DECK) MaterialTheme.typography.titleLarge else MaterialTheme.typography.displaySmall,
+                                    color = Color.White
                                 )
                                 Spacer(Modifier.height(6.dp))
                                 Text(
@@ -137,20 +154,22 @@ fun HomeScreen(
                                         else -> "لا توجد بطاقات في الملف المحدد"
                                     },
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.78f)
+                                    color = Color.White.copy(alpha = 0.82f)
                                 )
                             }
-                            GoalRing(reviewed = reviewed, goal = settings.dailyGoal, modifier = Modifier.size(102.dp))
+                            GoalRing(reviewed = reviewed, goal = settings.dailyGoal, modifier = Modifier.size(96.dp), ringColor = Color.White)
                         }
-                        Spacer(Modifier.height(18.dp))
+                        Spacer(Modifier.height(20.dp))
                         Button(
                             onClick = onStudy,
                             enabled = settings.selectedDeckId != Settings.NO_DECK,
-                            modifier = Modifier.fillMaxWidth().height(56.dp),
-                            shape = RoundedCornerShape(18.dp),
+                            modifier = Modifier.fillMaxWidth().height(58.dp),
+                            shape = RoundedCornerShape(20.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                contentColor = MaterialTheme.colorScheme.primaryContainer
+                                containerColor = Color.White,
+                                contentColor = Color(0xFF4C1D95),
+                                disabledContainerColor = Color.White.copy(alpha = 0.35f),
+                                disabledContentColor = Color.White
                             )
                         ) {
                             Icon(Icons.Filled.PlayArrow, contentDescription = null)
@@ -207,8 +226,9 @@ fun HomeScreen(
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(22.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                shape = RoundedCornerShape(26.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.55f))
             ) {
                 Column(Modifier.padding(16.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -227,8 +247,9 @@ fun HomeScreen(
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(22.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                shape = RoundedCornerShape(26.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.55f))
             ) {
                 Column(Modifier.padding(16.dp)) {
                     Text("إيقاعك خلال الأسبوع", style = MaterialTheme.typography.titleMedium)
@@ -252,8 +273,9 @@ private fun ActionCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        shape = RoundedCornerShape(26.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.55f))
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)) {
@@ -265,6 +287,16 @@ private fun ActionCard(
             }
             TextButton(onClick = onClick) { Text(actionLabel) }
         }
+    }
+}
+
+private fun greeting(): String {
+    val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+    return when (hour) {
+        in 5..11 -> "صباح الإنجاز"
+        in 12..16 -> "نهارك مثمر"
+        in 17..21 -> "مساء التركيز"
+        else -> "جلسة ليلية هادئة؟"
     }
 }
 
