@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Anki Step by Step</string>
+    <string name="accessibility_service_label">Anki Step by Step — app watcher</string>
+    <string name="accessibility_service_description">Lets the app know which app you just opened (Instagram, TikTok, …) so it can show an Anki card on top of it at the configured time. It never reads screen content and never sends data off your device.</string>
+
+    <string name="notif_channel_session">Study sessions</string>
+    <string name="notif_channel_reports">Weekly reports</string>
+    <string name="notif_session_title">Study session running</string>
+    <string name="notif_session_text">Anki cards are on screen</string>
+
+    <string name="widget_due_label">left today</string>
+    <string name="widget_zero">0</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Anki Step by Step</string>
+    <string name="accessibility_service_label">Anki Step by Step — مراقبة التطبيقات</string>
+    <string name="accessibility_service_description">تسمح للتطبيق بمعرفة أي تطبيق فتحته للتو (انستغرام، تيك توك…) حتى يعرض بطاقة أنكي فوقه في الوقت المحدد. لا يقرأ التطبيق محتوى الشاشة ولا يرسل أي بيانات خارج جهازك.</string>
+
+    <string name="notif_channel_session">جلسات المراجعة</string>
+    <string name="notif_channel_reports">التقارير الأسبوعية</string>
+    <string name="notif_session_title">جلسة مراجعة نشطة</string>
+    <string name="notif_session_text">بطاقات أنكي معروضة الآن</string>
+
+    <string name="widget_due_label">متبقية اليوم</string>
+    <string name="widget_zero">0</string>
+</resources>

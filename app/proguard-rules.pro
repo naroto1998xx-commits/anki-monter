@@ -1,0 +1,3 @@
+-keep class com.github.luben.zstd.** { *; }
+-keep class com.anki.stepbystep.data.db.** { *; }
+-dontwarn com.github.luben.zstd.**
