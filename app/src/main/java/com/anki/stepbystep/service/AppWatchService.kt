@@ -83,7 +83,17 @@ class AppWatchService : AccessibilityService() {
         if (!trigger.enabled) return
         if (now - trigger.lastTriggeredAt < trigger.intervalMinutes * 60_000L) return
 
-        val batch = minOf(trigger.cardsPerTrigger, progress.remaining).coerceAtLeast(1)
+        // Even pacing: only release the cards that belong to the hours already reached, so a
+        // goal of 10 over a 6-hour window arrives about two an hour instead of all at once.
+        val allowedNow = if (settings.evenPacing) {
+            TimeUtils.pacedQuota(settings.dailyGoal, settings.activeStartMinute, settings.activeEndMinute) -
+                progress.reviewed
+        } else {
+            progress.remaining
+        }
+        if (allowedNow <= 0) return
+
+        val batch = minOf(trigger.cardsPerTrigger, progress.remaining, allowedNow).coerceAtLeast(1)
         // Interrupting someone to tell them there is nothing to review is worse than staying
         // quiet, so confirm a card actually exists before opening the window.
         if (engine.nextBatch(batch, settings).cards.isEmpty()) return

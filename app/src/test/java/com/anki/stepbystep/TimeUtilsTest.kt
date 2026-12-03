@@ -52,4 +52,20 @@ class TimeUtilsTest {
         assertEquals(19723L, TimeUtils.startOfWeek(thursday))
         assertEquals(19723L, TimeUtils.startOfWeek(19723L))
     }
+
+    @Test
+    fun `even pacing spreads 10 cards over 14 to 20 about two an hour`() {
+        val start = 14 * 60
+        val end = 20 * 60
+        assertEquals(6, TimeUtils.windowHours(start, end))
+        val quotas = (0 until 6).map { TimeUtils.pacedQuota(10, start, end, nowMinute = start + it * 60 + 30) }
+        assertEquals(listOf(2, 4, 5, 7, 9, 10), quotas)
+        assertEquals(0, TimeUtils.pacedQuota(10, start, end, nowMinute = 21 * 60))
+    }
+
+    @Test
+    fun `even pacing works across midnight`() {
+        // 22:00 -> 02:00 is 4 hours; at 00:15 we are in the third hour.
+        assertEquals(6, TimeUtils.pacedQuota(8, 22 * 60, 2 * 60, nowMinute = 15))
+    }
 }

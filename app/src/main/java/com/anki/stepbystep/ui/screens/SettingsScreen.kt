@@ -167,6 +167,14 @@ fun SettingsScreen(viewModel: MainViewModel, onOpenTriggers: () -> Unit) {
                     description = "عند بلوغ العدد يتوقف التطبيق لبقية اليوم؛ يمكنك اختيار 8 بدقة",
                     onChange = { value -> viewModel.updateSettings { setDailyGoal(value) } }
                 )
+                val pacingHours = TimeUtils.windowHours(settings.activeStartMinute, settings.activeEndMinute)
+                SettingSwitch(
+                    title = "توزيع البطاقات على الساعات",
+                    description = "تظهر البطاقات موزعة على ساعات النشاط ($pacingHours ساعات): حوالي " +
+                        "${"%.1f".format(java.util.Locale.US, settings.dailyGoal.toFloat() / pacingHours)} بطاقة كل ساعة بدل ظهورها كلها مرة واحدة. ما يفوتك في ساعة ينتقل إلى التي بعدها.",
+                    checked = settings.evenPacing,
+                    onCheckedChange = { value -> viewModel.updateSettings { setEvenPacing(value) } }
+                )
                 Text(
                     "نمط الدوران مفعّل: لا تتكرر أي بطاقة حتى يمر التطبيق على جميع بطاقات الملف، ولا تعاد بطاقة في اليوم نفسه.",
                     style = MaterialTheme.typography.bodyMedium,

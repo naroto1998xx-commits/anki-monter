@@ -43,6 +43,27 @@ object TimeUtils {
             else -> nowMinute >= startMinute || nowMinute < endMinute
         }
 
+    /** Length of the study window in minutes (a start equal to the end means all day). */
+    fun windowLengthMinutes(startMinute: Int, endMinute: Int): Int =
+        if (startMinute == endMinute) 24 * 60 else ((endMinute - startMinute) + 24 * 60) % (24 * 60)
+
+    /** Number of whole-or-partial hours in the study window, at least 1. */
+    fun windowHours(startMinute: Int, endMinute: Int): Int =
+        ((windowLengthMinutes(startMinute, endMinute) + 59) / 60).coerceAtLeast(1)
+
+    /**
+     * Even pacing: how many cards should have been reviewed by the end of the current hour of
+     * the window. 10 cards over 14:00-20:00 (6 hours) gives 2, 4, 5, 7, 9, 10 — about two an
+     * hour. Cards missed in an hour carry over to the next. Outside the window returns 0.
+     */
+    fun pacedQuota(goal: Int, startMinute: Int, endMinute: Int, nowMinute: Int = minuteOfDay()): Int {
+        if (goal <= 0 || !isWithinWindow(startMinute, endMinute, nowMinute)) return 0
+        val hours = windowHours(startMinute, endMinute)
+        val elapsed = ((nowMinute - startMinute) + 24 * 60) % (24 * 60)
+        val hourIndex = (elapsed / 60 + 1).coerceAtMost(hours)
+        return ((goal.toLong() * hourIndex + hours - 1) / hours).toInt().coerceIn(0, goal)
+    }
+
     /** Milliseconds until the window opens again, or 0 if it is already open. */
     fun millisUntilWindowOpens(startMinute: Int, endMinute: Int): Long {
         if (isWithinWindow(startMinute, endMinute)) return 0

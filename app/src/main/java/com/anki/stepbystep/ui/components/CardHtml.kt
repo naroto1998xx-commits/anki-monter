@@ -8,6 +8,9 @@ package com.anki.stepbystep.ui.components
 object CardHtml {
 
     fun build(bodyHtml: String, deckCss: String, dark: Boolean, textScale: Int = 85): String {
+        // A deck that ships its own design (colours, pills, boxes) is shown exactly as its author
+        // made it, the way Anki does: the body gets class "card" and no colour is forced over it.
+        if (deckCss.isNotBlank()) return designed(bodyHtml, deckCss, textScale)
         val background = if (dark) "#0F0F17" else "#FFFFFF"
         val surface = if (dark) "#17171F" else "#FFFFFF"
         val foreground = if (dark) "#F4F4FA" else "#14161F"
@@ -76,4 +79,22 @@ object CardHtml {
             </html>
         """.trimIndent()
     }
+
+    private fun designed(bodyHtml: String, deckCss: String, textScale: Int): String = """
+            <!doctype html>
+            <html dir="auto">
+            <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=3, user-scalable=yes">
+            <style>
+              html, body { margin: 0; padding: 0; min-height: 100%; -webkit-text-size-adjust: 100%; word-wrap: break-word; }
+              .card { min-height: 100vh; box-sizing: border-box; padding: 12px; }
+              .asbs-content { zoom: ${textScale.coerceIn(65, 125)}%; }
+              img, video { max-width: 100%; height: auto; }
+              $deckCss
+            </style>
+            </head>
+            <body class="card nightMode-off"><div class="asbs-content">$bodyHtml</div></body>
+            </html>
+        """.trimIndent()
 }

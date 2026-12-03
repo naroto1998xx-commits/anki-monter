@@ -26,6 +26,8 @@ data class Settings(
     /** Minutes past local midnight. 15:00 -> 900. */
     val activeStartMinute: Int = 15 * 60,
     val activeEndMinute: Int = 22 * 60,
+    /** Spread the daily goal evenly over the hours of the active window instead of all at once. */
+    val evenPacing: Boolean = true,
     val overlayEnabled: Boolean = true,
     /** Strict mode removes the "later" button and closes the watched app if you walk away. */
     val strictMode: Boolean = true,
@@ -72,6 +74,7 @@ class SettingsRepository(private val context: Context) {
         dailyGoal = this[Keys.dailyGoal] ?: 30,
         activeStartMinute = this[Keys.activeStart] ?: (15 * 60),
         activeEndMinute = this[Keys.activeEnd] ?: (22 * 60),
+        evenPacing = this[Keys.evenPacing] ?: true,
         overlayEnabled = this[Keys.overlayEnabled] ?: true,
         strictMode = this[Keys.strictMode] ?: true,
         lockAppUntilAnswered = this[Keys.lockApp] ?: true,
@@ -103,6 +106,7 @@ class SettingsRepository(private val context: Context) {
         }
     }
 
+    suspend fun setEvenPacing(value: Boolean) = put(Keys.evenPacing, value)
     suspend fun setOverlayEnabled(value: Boolean) = put(Keys.overlayEnabled, value)
     suspend fun setStrictMode(value: Boolean) = put(Keys.strictMode, value)
     suspend fun setLockAppUntilAnswered(value: Boolean) = put(Keys.lockApp, value)
@@ -167,6 +171,7 @@ class SettingsRepository(private val context: Context) {
         val dailyGoal = intPreferencesKey("daily_goal")
         val activeStart = intPreferencesKey("active_start_minute")
         val activeEnd = intPreferencesKey("active_end_minute")
+        val evenPacing = booleanPreferencesKey("even_pacing")
         val overlayEnabled = booleanPreferencesKey("overlay_enabled")
         val strictMode = booleanPreferencesKey("strict_mode")
         val lockApp = booleanPreferencesKey("lock_app_until_answered")
