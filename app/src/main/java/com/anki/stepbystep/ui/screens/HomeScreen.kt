@@ -167,7 +167,7 @@ fun HomeScreen(
                             shape = RoundedCornerShape(20.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = Color.White,
-                                contentColor = Color(0xFF4C1D95),
+                                contentColor = Color(0xFF1C2541),
                                 disabledContainerColor = Color.White.copy(alpha = 0.35f),
                                 disabledContentColor = Color.White
                             )

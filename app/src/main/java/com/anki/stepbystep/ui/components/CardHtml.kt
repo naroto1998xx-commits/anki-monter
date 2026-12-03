@@ -11,12 +11,12 @@ object CardHtml {
         // A deck that ships its own design (colours, pills, boxes) is shown exactly as its author
         // made it, the way Anki does: the body gets class "card" and no colour is forced over it.
         if (deckCss.isNotBlank()) return designed(bodyHtml, deckCss, textScale)
-        val background = if (dark) "#0F0F17" else "#FFFFFF"
-        val surface = if (dark) "#17171F" else "#FFFFFF"
-        val foreground = if (dark) "#F4F4FA" else "#14161F"
-        val muted = if (dark) "#A9A9BE" else "#505974"
-        val accent = if (dark) "#C4B5FD" else "#6D28D9"
-        val border = if (dark) "#2E2E3E" else "#E2DFEE"
+        val background = if (dark) "#16171B" else "#FBF8F1"
+        val surface = if (dark) "#1E1F24" else "#FFFFFF"
+        val foreground = if (dark) "#EEEEEE" else "#1C2541"
+        val muted = if (dark) "#B4B7C0" else "#6B7280"
+        val accent = if (dark) "#74C0FC" else "#1971C2"
+        val border = if (dark) "#3A3C44" else "#E5E0D4"
         return """
             <!doctype html>
             <html dir="auto">

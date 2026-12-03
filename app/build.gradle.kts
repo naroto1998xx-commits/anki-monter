@@ -21,8 +21,8 @@ android {
         applicationId = "com.anki.monter"
         minSdk = 26
         targetSdk = 34
-        versionCode = 5
-        versionName = "2.0.2"
+        versionCode = 6
+        versionName = "2.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("ar", "en")
         ksp { arg("room.schemaLocation", "$projectDir/schemas") }

@@ -11,81 +11,91 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.anki.stepbystep.data.prefs.Settings
 
 /**
- * Visual language: "anki monter — Aurora".
- * Near-black canvas, an electric violet -> cyan brand gradient for actions,
- * lime for progress and coral for things that need attention.
- * Large soft radii and flat, borderless surfaces give the modern look.
+ * Visual language: "anki monter — NEXUS".
+ * The same look as the NEXUS flashcards: warm cream paper, deep navy ink, white boxes with a
+ * coloured edge, and small coloured pills for labels. Titles use a serif face like the cards.
  */
-val Violet = Color(0xFF8B5CF6)
-val VioletSoft = Color(0xFFC4B5FD)
-val Cyan = Color(0xFF22D3EE)
-val Lime = Color(0xFFA3E635)
-val Coral = Color(0xFFFF7A90)
-val Sun = Color(0xFFFFC857)
+val Navy = Color(0xFF1C2541)
+val Cream = Color(0xFFFBF8F1)
+val Paper = Color(0xFFFFFFFF)
+val Sand = Color(0xFFE5E0D4)
+val NexusBlue = Color(0xFF1971C2)
+val NexusGreen = Color(0xFF2F9E44)
+val NexusRed = Color(0xFFC92A2A)
+val NexusOrange = Color(0xFFE8590C)
+val NexusPurple = Color(0xFF5F3DC4)
+val NexusTeal = Color(0xFF0C8599)
 
-// Names kept from v1 so every screen keeps compiling; they now map to the new palette.
-val Indigo = Violet
+// Names kept from earlier versions so every screen keeps compiling; they map to NEXUS colours.
+val Violet = NexusBlue
+val VioletSoft = Color(0xFF74C0FC)
+val Cyan = NexusTeal
+val Lime = NexusGreen
+val Coral = NexusRed
+val Sun = Color(0xFFF08C00)
+val Indigo = NexusBlue
 val IndigoSoft = VioletSoft
 val Amber = Sun
 val Emerald = Lime
 val Rose = Coral
-val InkDark = Color(0xFF0A0A12)
-val SurfaceDark = Color(0xFF15151F)
-val SurfaceDarkHigh = Color(0xFF22222F)
+val InkDark = Color(0xFF16171B)
+val SurfaceDark = Color(0xFF1E1F24)
+val SurfaceDarkHigh = Color(0xFF2A2C33)
 
-/** Brand gradient used by hero cards, the primary button and the nav indicator. */
+/** Hero cards, the primary button and the nav indicator: navy ink fading into NEXUS blue. */
 val BrandGradient: Brush
-    get() = Brush.linearGradient(listOf(Color(0xFF7C3AED), Color(0xFF6366F1), Color(0xFF06B6D4)))
+    get() = Brush.linearGradient(listOf(Navy, Color(0xFF1864AB)))
 
 val BrandGradientSoft: Brush
-    get() = Brush.linearGradient(listOf(Violet.copy(alpha = 0.22f), Cyan.copy(alpha = 0.16f)))
+    get() = Brush.linearGradient(listOf(NexusBlue.copy(alpha = 0.12f), NexusTeal.copy(alpha = 0.08f)))
 
 private val DarkColors = darkColorScheme(
     primary = VioletSoft,
-    onPrimary = Color(0xFF1E0B4B),
-    primaryContainer = Color(0xFF3B2A7A),
-    onPrimaryContainer = Color(0xFFF1EDFF),
-    secondary = Cyan,
-    onSecondary = Color(0xFF00262E),
-    tertiary = Lime,
+    onPrimary = Navy,
+    primaryContainer = Color(0xFF233056),
+    onPrimaryContainer = Color(0xFFE7ECF8),
+    secondary = Color(0xFF66D9E8),
+    onSecondary = Color(0xFF052E33),
+    tertiary = Color(0xFF8CE99A),
     background = InkDark,
-    onBackground = Color(0xFFF4F4FA),
+    onBackground = Color(0xFFEEEEEE),
     surface = SurfaceDark,
-    onSurface = Color(0xFFF4F4FA),
+    onSurface = Color(0xFFEEEEEE),
     surfaceVariant = SurfaceDarkHigh,
-    onSurfaceVariant = Color(0xFFA9A9BE),
-    error = Coral,
-    outline = Color(0xFF2E2E3E)
+    onSurfaceVariant = Color(0xFFB4B7C0),
+    error = Color(0xFFFF8787),
+    outline = Color(0xFF3A3C44)
 )
 
 private val LightColors = lightColorScheme(
-    primary = Color(0xFF6D28D9),
+    primary = Navy,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFEDE7FF),
-    onPrimaryContainer = Color(0xFF22104F),
-    secondary = Color(0xFF0E7490),
+    primaryContainer = Color(0xFFE3ECF7),
+    onPrimaryContainer = Navy,
+    secondary = NexusBlue,
     onSecondary = Color.White,
-    tertiary = Color(0xFF4D7C0F),
-    background = Color(0xFFF6F5FB),
-    onBackground = Color(0xFF14131C),
-    surface = Color.White,
-    onSurface = Color(0xFF14131C),
-    surfaceVariant = Color(0xFFEFEDF7),
-    onSurfaceVariant = Color(0xFF5B5970),
-    error = Color(0xFFD9365A),
-    outline = Color(0xFFE2DFEE)
+    tertiary = NexusGreen,
+    background = Cream,
+    onBackground = Navy,
+    surface = Paper,
+    onSurface = Navy,
+    surfaceVariant = Color(0xFFF3EEE3),
+    onSurfaceVariant = Color(0xFF6B7280),
+    error = NexusRed,
+    outline = Sand
 )
 
 private val AppTypography = Typography(
-    displaySmall = TextStyle(fontSize = 34.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 42.sp, letterSpacing = (-0.5).sp),
-    headlineMedium = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 36.sp, letterSpacing = (-0.3).sp),
-    titleLarge = TextStyle(fontSize = 21.sp, fontWeight = FontWeight.Bold, lineHeight = 29.sp),
+    displaySmall = TextStyle(fontFamily = FontFamily.Serif, fontSize = 34.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 42.sp, letterSpacing = (-0.5).sp),
+    headlineMedium = TextStyle(fontFamily = FontFamily.Serif, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 36.sp, letterSpacing = (-0.3).sp),
+    titleLarge = TextStyle(fontFamily = FontFamily.Serif, fontSize = 21.sp, fontWeight = FontWeight.Bold, lineHeight = 29.sp),
     titleMedium = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.SemiBold, lineHeight = 24.sp),
     bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 25.sp),
     bodyMedium = TextStyle(fontSize = 14.sp, lineHeight = 21.sp),

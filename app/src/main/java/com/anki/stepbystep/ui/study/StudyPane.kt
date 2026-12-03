@@ -168,7 +168,7 @@ fun StudyPane(
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             shape = RoundedCornerShape(26.dp),
             colors = CardDefaults.cardColors(
-                containerColor = if (dark) Color(0xFF17171F) else MaterialTheme.colorScheme.surface
+                containerColor = if (dark) Color(0xFF1E1F24) else MaterialTheme.colorScheme.surface
             ),
             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
             border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f))

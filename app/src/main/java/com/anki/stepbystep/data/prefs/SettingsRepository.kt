@@ -44,7 +44,7 @@ data class Settings(
     /** ISO day of week, 1 = Monday … 7 = Sunday. */
     val weeklyReportDay: Int = 6,
     val weeklyReportHour: Int = 20,
-    val themeMode: Int = THEME_SYSTEM,
+    val themeMode: Int = THEME_LIGHT,
     val onboardingDone: Boolean = false,
     /** Enables the optional online ChatGPT study coach. The API key is stored separately in Keystore. */
     val aiCoachEnabled: Boolean = false,
@@ -87,7 +87,7 @@ class SettingsRepository(private val context: Context) {
         weeklyReportEnabled = this[Keys.weeklyReport] ?: true,
         weeklyReportDay = this[Keys.weeklyReportDay] ?: 6,
         weeklyReportHour = this[Keys.weeklyReportHour] ?: 20,
-        themeMode = this[Keys.theme] ?: Settings.THEME_SYSTEM,
+        themeMode = this[Keys.theme] ?: Settings.THEME_LIGHT,
         onboardingDone = this[Keys.onboardingDone] ?: false,
         aiCoachEnabled = this[Keys.aiCoachEnabled] ?: false,
         pendingCards = this[Keys.pendingCards] ?: 0,
