@@ -21,9 +21,8 @@ jobs:
           java-version: "17"
           cache: gradle
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # The ubuntu-latest runner already ships the Android SDK (ANDROID_HOME);
+      # android-actions/setup-android@v3 now fails on the removed 'tools' package.
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
